@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welly Steps Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="valuesBar" aria-label="Wellington values colours">
+    <div class="value inspired">Inspired</div>
+    <div class="value intellectual">Intellectual</div>
+    <div class="value inclusive">Inclusive</div>
+    <div class="value individual">Individual</div>
+    <div class="value independent">Independent</div>
+  </div>
+
+  <header class="hero">
+    <div class="heroText">
+      <p class="eyebrow">Wellington College Bangkok staff</p>
+      <h1>Welly Steps Challenge</h1>
+      <p class="subtitle">
+        A friendly staff steps leaderboard celebrating movement, morale and a little healthy competition.
+      </p>
+    </div>
+
+    <div class="statsGrid">
+      <div class="statCard inspiredCard">
+        <span>Total steps</span>
+        <strong id="totalSteps">0</strong>
+      </div>
+      <div class="statCard intellectualCard">
+        <span>Participants</span>
+        <strong id="participantCount">0</strong>
+      </div>
+      <div class="statCard inclusiveCard">
+        <span>Junior School</span>
+        <strong id="juniorSteps">0</strong>
+      </div>
+      <div class="statCard individualCard">
+        <span>Senior School</span>
+        <strong id="seniorSteps">0</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="adminPanel">
+      <div>
+        <h2>Editing access</h2>
+        <p id="adminStatus">Public view only shows the leaderboards. The private spreadsheet is hidden.</p>
+      </div>
+
+      <form id="pinForm" class="pinForm">
+        <input id="pinInput" type="password" placeholder="Admin PIN" />
+        <button type="submit">Unlock</button>
+      </form>
+
+      <button id="lockButton" class="secondaryButton hidden">Lock editing</button>
+    </section>
+
+    <section class="tabs" aria-label="Leaderboard tabs">
+      <button class="tabButton active" data-board="overall">Overall Top 10</button>
+      <button class="tabButton" data-board="week1">Week 1 Top 10</button>
+      <button class="tabButton" data-board="week2">Week 2 Top 10</button>
+      <button class="tabButton" data-board="week3">Week 3 Top 10</button>
+    </section>
+
+    <section class="leaderboardCard">
+      <div class="cardHeader">
+        <div>
+          <h2 id="leaderboardTitle">Overall Top 10</h2>
+          <p>Updated automatically from the saved step data.</p>
+        </div>
+      </div>
+
+      <div id="leaderboard" class="leaderboard"></div>
+    </section>
+
+    <section id="spreadsheetSection" class="spreadsheetCard hidden">
+      <div class="cardHeader spreadsheetHeader">
+        <div>
+          <h2>Private spreadsheet</h2>
+          <p>Add Week 3 steps here. Week 4 is hidden for now and can be added later.</p>
+        </div>
+
+        <div class="spreadsheetActions">
+          <input id="searchInput" type="search" placeholder="Search staff or role" />
+          <button id="addParticipantButton">Add participant</button>
+          <button id="resetButton" class="secondaryButton">Reset</button>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Week 1</th>
+              <th>Week 2</th>
+              <th>Week 3</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="spreadsheetBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Welly Steps Challenge · Inspired · Intellectual · Inclusive · Individual · Independent
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
